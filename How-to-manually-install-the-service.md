@@ -2,6 +2,7 @@ The Kabanero Operator will install the kabanero-cli service in the near future. 
 
 We assume that Kabanero Operator has already been installed.  We use the Kabanero Operator's Service Account
 
+### Deploy the service
 deployment.yaml:
 ```
 apiVersion: extensions/v1beta1
@@ -79,3 +80,9 @@ apiVersion: v1
     type: NodePort
 ```
 run ``oc apply service.yaml``
+
+### Access the Service
+run ``oc describe pod <your pod>`` and check which node its running on.  Add an /etc/hosts entry for the IP of the host where the service is running.
+You also need the nodePort from the service.yaml above.  In this example: 31000
+
+The URL of the service will be ``http://your-node:31000/KabCollections/v1/collections``
