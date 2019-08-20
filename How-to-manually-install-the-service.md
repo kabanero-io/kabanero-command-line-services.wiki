@@ -1,0 +1,81 @@
+The Kabanero Operator will install the kabanero-cli service in the near future.  For now you can follow these instructions to install.
+
+We assume that Kabanero Operator has already been installed.  We use the Kabanero Operator's Service Account
+
+deployment.yaml:
+```
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+  creationTimestamp: 2019-08-06T19:39:45Z
+  generation: 2
+  name: kabernero-cli
+  namespace: kabanero
+  resourceVersion: "4827076"
+  selfLink: /apis/extensions/v1beta1/namespaces/kabanero/deployments/kabanero-cli
+  uid: f15b5628-b881-11e9-9286-005056a2efe6
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: kabanero-cli
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: kabanero-cli
+    spec:
+      containers:
+      - image:  my-docker-image
+        imagePullPolicy: Always
+        name: kabanero-api
+        ports:
+        - containerPort: 9080
+          protocol: TCP
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: kabanero-operator
+      serviceAccountName: kabanero-operator
+      terminationGracePeriodSeconds: 30
+```
+run ``oc apply deployment.yaml``
+
+service.yaml:
+```
+apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: 2019-08-06T19:43:43Z
+    name: kabanero-cli
+    namespace: kabanero
+    resourceVersion: "1668337"
+    selfLink: /api/v1/namespaces/kabanero/services/test-kab-collections
+    uid: 7f6f9c15-b882-11e9-9286-005056a2efe6
+  spec:
+    clusterIP: your.cluster.ip
+    externalTrafficPolicy: Cluster
+    ports:
+    - nodePort: 31000
+      port: 9080
+      protocol: TCP
+      targetPort: 9080
+    selector:
+      app: kabanero-cli
+    sessionAffinity: None
+    type: NodePort
+```
+run ``oc apply service.yaml``
