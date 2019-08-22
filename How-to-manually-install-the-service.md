@@ -12,7 +12,7 @@ metadata:
     deployment.kubernetes.io/revision: "2"
   creationTimestamp: 2019-08-06T19:39:45Z
   generation: 2
-  name: kabernero-cli
+  name: kabanero-cli
   namespace: kabanero
   resourceVersion: "4827076"
   selfLink: /apis/extensions/v1beta1/namespaces/kabanero/deployments/kabanero-cli
@@ -67,7 +67,6 @@ apiVersion: v1
     selfLink: /api/v1/namespaces/kabanero/services/test-kab-collections
     uid: 7f6f9c15-b882-11e9-9286-005056a2efe6
   spec:
-    clusterIP: your.cluster.ip
     externalTrafficPolicy: Cluster
     ports:
     - nodePort: 31000
