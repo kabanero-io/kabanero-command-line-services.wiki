@@ -79,6 +79,7 @@ apiVersion: v1
     type: NodePort
 ```
 run ``oc apply service.yaml``
+run ``oc create configmap role-config1 --from-literal=groupsForTeam_test_roles_kabanero_io=admin``
 
 ### Access the Service
 run ``oc describe pod <your pod>`` and check which node its running on.  Add an /etc/hosts entry for the IP of the host where the service is running.
