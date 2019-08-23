@@ -90,6 +90,7 @@ apiVersion: v1
     type: NodePort
 ```
 run ``oc apply service.yaml``
+
 run ``oc create configmap role-config1 --from-literal=groupsForTeam_test_roles_kabanero_io=admin``
 
 ### Access the Service
