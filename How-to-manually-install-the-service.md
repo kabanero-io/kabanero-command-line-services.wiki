@@ -39,6 +39,17 @@ spec:
       - image:  my-docker-image
         imagePullPolicy: Always
         name: kabanero-api
+      - env:
+          - name: groupsForTeam_test_roles_kabanero_io
+            valueFrom:
+              configMapKeyRef:
+                key: groupsForTeam_test_roles_kabanero_io
+                name: role-config1
+          - name: KABANERO_CLI_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
         ports:
         - containerPort: 9080
           protocol: TCP
