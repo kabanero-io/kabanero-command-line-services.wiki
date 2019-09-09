@@ -1,3 +1,10 @@
+The follow is now automated via the Operator, no longer necessary.
+
+After runninng the kabanero foundation script ( https://kabanero.io/docs/#scripted-kabanero-foundation-setup.html )
+
+The URL of the service will be ``http://yourFyreDomainName/v1/login``
+
+
 The Kabanero Operator will install the kabanero-cli service in the near future.  For now you can follow these instructions to install.
 
 We assume that Kabanero Operator has already been installed.  We use the Kabanero Operator's Service Account
