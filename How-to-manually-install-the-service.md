@@ -1,5 +1,6 @@
 
 note: We are having success using Fyre to set up our Clusters:  https://github.ibm.com/was-aas/wasdevaas/wiki/Kabanero-Fyre
+
 Run the kabanero foundation script ( https://kabanero.io/docs/#scripted-kabanero-foundation-setup.html )
 
 The URL of the service will be ``http://yourFyreDomainName/v1/login``
