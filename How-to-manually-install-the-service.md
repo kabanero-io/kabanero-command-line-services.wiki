@@ -3,7 +3,9 @@ note: We are having success using Fyre to set up our Clusters:  https://github.i
 
 Run the kabanero foundation script ( https://kabanero.io/docs/#scripted-kabanero-foundation-setup.html )
 
-The URL of the service will be ``http://yourFyreDomainName/v1/login``
+The URL of the service will be ``https://yourFyreDomainName/v1/login``
+
+e.g. https://kabanero-cli-kabanero.thills1.fyre.ibm.com/v1/login
 
 The following is now automated via the Operator and is no longer necessary:
 
