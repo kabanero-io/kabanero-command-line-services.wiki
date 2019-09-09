@@ -6,6 +6,8 @@ The URL of the service will be ``http://yourFyreDomainName/v1/login``
 
 The following is now automated via the Operator and is no longer necessary:
 
+******************* No longer needed ******************* 
+
 The Kabanero Operator will install the kabanero-cli service in the near future.  For now you can follow these instructions to install.
 
 We assume that Kabanero Operator has already been installed.  We use the Kabanero Operator's Service Account
